@@ -11,10 +11,11 @@ public class proxaniversario {
         Scanner leitor = new Scanner(System.in);
         LocalDate dataAtual = LocalDate.now();
         DateTimeFormatter formatador = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        leitor.close();
         
         System.out.print("Digite sua data de nascimento (dd/mm/aaaa): ");
         String dataInput = leitor.nextLine();
+        leitor.close();
+        
         LocalDate dataNascimento = LocalDate.parse(dataInput, formatador);
         
         Period idade = Period.between(dataNascimento, dataAtual); 
